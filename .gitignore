@@ -1,0 +1,9 @@
+@"
+target/
+.classpath
+.project
+.settings/
+*.log
+.idea/
+.vscode/
+"@ | Set-Content .gitignore
