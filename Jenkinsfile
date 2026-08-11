@@ -41,7 +41,8 @@ pipeline {
                 echo 'Deploying application...'
 
                 bat '''
-                    start "JavaApp" cmd /c "java -jar target\\cicd-demo-1.0.0.jar"
+                set JENKINS_NODE_COOKIE=dontKillMe
+                start "JavaApp" cmd /c "java -jar target\\cicd-demo-1.0.0.jar"
                 '''
             }
         }
