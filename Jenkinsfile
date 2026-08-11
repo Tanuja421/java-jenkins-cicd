@@ -37,32 +37,27 @@ pipeline {
         }
 
         stage('Deploy') {
-             steps {
+            steps {
                 echo 'Deploying application...'
 
                 bat '''
-                start "JavaApp" /B java -jar target\\cicd-demo-1.0.0.jar
+                    start "JavaApp" cmd /c "java -jar target\\cicd-demo-1.0.0.jar"
                 '''
+            }
         }
-}
 
         stage('Verify') {
             steps {
                 echo 'Checking application health...'
 
-                bat '''
-                    timeout /t 10 /nobreak >nul
-                    curl --fail http://localhost:8082/health
-                '''
+                sleep 10
+
+                bat 'curl --fail http://localhost:8082/health'
             }
         }
     }
 
     post {
-        always {
-            junit 'target/surefire-reports/*.xml'
-        }
-
         success {
             echo 'CI/CD Pipeline completed successfully!'
         }
