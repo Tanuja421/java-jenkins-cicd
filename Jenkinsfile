@@ -37,15 +37,14 @@ pipeline {
         }
 
         stage('Deploy') {
-            steps {
+             steps {
                 echo 'Deploying application...'
 
                 bat '''
-                    taskkill /F /IM java.exe >nul 2>&1 || exit /b 0
-                    start "JavaApp" /B java -jar target\\cicd-demo-1.0.0.jar
+                start "JavaApp" /B java -jar target\\cicd-demo-1.0.0.jar
                 '''
-            }
         }
+}
 
         stage('Verify') {
             steps {
